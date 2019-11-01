@@ -90,7 +90,7 @@ namespace SiteBuilder.DataEntity.Migrations
             modelBuilder.Entity("SiteBuilder.DataEntity.Models.SiteSettings", b =>
                 {
                     b.HasOne("SiteBuilder.DataEntity.Models.Tenant", "Tenant")
-                        .WithOne("SiteSettings")
+                        .WithOne("Settings")
                         .HasForeignKey("SiteBuilder.DataEntity.Models.SiteSettings", "TenantId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -99,7 +99,7 @@ namespace SiteBuilder.DataEntity.Migrations
             modelBuilder.Entity("SiteBuilder.DataEntity.Models.User", b =>
                 {
                     b.HasOne("SiteBuilder.DataEntity.Models.Tenant", "Tenant")
-                        .WithMany("Users")
+                        .WithMany()
                         .HasForeignKey("TenantId1");
                 });
 #pragma warning restore 612, 618
